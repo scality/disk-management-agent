@@ -213,7 +213,7 @@ default Kustomize manifests, `NODE_NAME`, `POD_NAMESPACE`, and
 | `POD_SERVICE_ACCOUNT` | No | -- | Pod service account name; used for webhook authorization |
 | `STORCLI_PATH` | No | `/host/libexec/MegaRAID/storcli/storcli64` | Path to the `storcli64` binary |
 | `PERCCLI_PATH` | No | `/host/libexec/MegaRAID/perccli/perccli64` | Path to the `perccli64` binary |
-| `SSACLI_PATH` | No | `/host/libexec/ssacli` | Path to the `ssacli` binary |
+| `SSACLI_PATH` | No | `/host/libexec/smartstorageadmin/ssacli/bin/ssacli` | Path to the `ssacli` binary |
 
 The application version is injected at build time via `-ldflags` and defaults to
 `dev`.

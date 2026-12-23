@@ -41,7 +41,7 @@ type Environment struct {
 	PerccliPath       string `env:"PERCCLI_PATH, default=/host/libexec/MegaRAID/perccli/perccli64"`
 	Storcli2Path      string `env:"STORCLI2_PATH, default=/host/libexec/MegaRAID/storcli2/storcli2"`
 	Perccli2Path      string `env:"PERCCLI2_PATH, default=/host/libexec/MegaRAID/perccli2/perccli2"`
-	SsacliPath        string `env:"SSACLI_PATH, default=/host/libexec/ssacli"`
+	SsacliPath        string `env:"SSACLI_PATH, default=/host/libexec/smartstorageadmin/ssacli/bin/ssacli"`
 }
 
 func NewEnvironment(ctx context.Context) (*Environment, error) {

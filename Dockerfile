@@ -28,9 +28,10 @@ RUN CGO_ENABLED=0 GOOS=${TARGETOS:-linux} GOARCH=${TARGETARCH} go build -a -o ma
     -ldflags "-X 'github.com/scality/disk-management-agent/cmd/config.ApplicationVersion=${APPLICATION_VERSION}'" \
     cmd/main.go
 
-# Use distroless as minimal base image to package the manager binary
+# Use distroless as minimal base image to package the manager binary.
+# The cc variant provides glibc and libstdc++, which ssacli from the host is dynamically linked against.
 # Refer to https://github.com/GoogleContainerTools/distroless for more details
-FROM gcr.io/distroless/static:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
+FROM gcr.io/distroless/cc:nonroot@sha256:147226966a55b5d45e282d5c504872f2b0abcc2ef2a3a7eba44f8e175f872bdd
 WORKDIR /
 COPY --from=builder /workspace/manager .
 USER 65532:65532
