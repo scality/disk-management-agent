@@ -82,7 +82,7 @@ spec:
           - name: PERCCLI2_PATH
             value: "/host/libexec/MegaRAID/perccli2/perccli2"
           - name: SSACLI_PATH
-            value: "/host/libexec/ssacli"
+            value: "/host/libexec/smartstorageadmin/ssacli/bin/ssacli"
         ports: []
         securityContext:
           privileged: true
@@ -112,8 +112,8 @@ spec:
         - name: megaraid
           mountPath: /host/libexec/MegaRAID
           readOnly: true
-        - name: ssacli
-          mountPath: /host/libexec/ssacli
+        - name: smartstorageadmin
+          mountPath: /host/libexec/smartstorageadmin
           readOnly: true
         - name: dev
           mountPath: /dev
@@ -122,10 +122,10 @@ spec:
         hostPath:
           path: /opt/MegaRAID/
           type: DirectoryOrCreate
-      - name: ssacli
+      - name: smartstorageadmin
         hostPath:
-          path: /usr/bin/ssacli
-          type: FileOrCreate
+          path: /opt/smartstorageadmin/
+          type: DirectoryOrCreate
       - name: dev
         hostPath:
           path: /dev

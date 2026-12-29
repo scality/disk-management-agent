@@ -45,7 +45,7 @@ func TestEnvironmentLoad(t *testing.T) {
 				PerccliPath:  "/host/libexec/MegaRAID/perccli/perccli64",
 				Storcli2Path: "/host/libexec/MegaRAID/storcli2/storcli2",
 				Perccli2Path: "/host/libexec/MegaRAID/perccli2/perccli2",
-				SsacliPath:   "/host/libexec/ssacli",
+				SsacliPath:   "/host/libexec/smartstorageadmin/ssacli/bin/ssacli",
 			},
 		},
 		{
